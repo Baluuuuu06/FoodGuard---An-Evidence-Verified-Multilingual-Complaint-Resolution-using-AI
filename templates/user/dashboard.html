@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard | FoodGuard AI</title><link rel="stylesheet" href="/static/style.css"></head><body><header><img src="/static/logo.jpg"><div>FoodGuard AI · Consumer workspace<br><small>ST. ANN'S COLLEGE OF ENGINEERING & TECHNOLOGY</small></div><form method="post" action="/logout" class="plain"><input type="hidden" name="csrf" value="{{session.csrf}}"><button>Sign out</button></form></header><div class="layout"><nav>{% for item in menu %}<a class="{{'active' if loop.index0==n else ''}}" href="/panel/{{loop.index0}}">{{'%02d'|format(loop.index)}} · {{item}}</a>{% endfor %}</nav><main><section class="pagebanner"><small>FOODGUARD / USER / 01</small><h1>▦ Dashboard</h1><p>Food safety investigation and evidence-led case management</p></section><p class="notice">Local model: {{model}} · {{model_status}}</p>{% for m in get_flashed_messages() %}<p class="notice">{{m}}</p>{% endfor %}{% macro start(action) %}<input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="action" value="{{action}}">{% endmacro %}{% macro choose() %}<select name="case_id" required>{% for c in cases %}<option value="{{c.id}}">#{{c.id}} {{c.product}}</option>{% endfor %}</select>{% endmacro %}
+<div class="columns"><article><h2>{{cases|length}}</h2>Total complaints</article>{% for k,v in stats.items() %}<article><h2>{{v}}</h2>{{k}}<meter min="0" max="{{cases|length or 1}}" value="{{v}}"></meter></article>{% endfor %}</div>
+
+
+
+
+
+
+
+
+
+
+
+{% if output %}<article id="result"><h2>Operation result</h2><pre>{{output}}</pre></article><script>document.getElementById("result").scrollIntoView({block:"start"});</script>{% endif %}<footer>FoodGuard AI · Institutional research prototype · Human-reviewed decisions</footer></main></div><script>document.querySelectorAll("main form[method=post]").forEach(f=>f.addEventListener("submit",()=>{const b=f.querySelector("button");if(b){b.disabled=true;b.textContent="Processing… please wait";}}));</script></body></html>

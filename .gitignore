@@ -1,0 +1,44 @@
+# Virtual environments & Python caches
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Secrets, environment files & runtime PIDs (keep .env.example)
+.env
+.env.*
+!.env.example
+secret.key
+foodguard.pid
+
+# Private user data, SQLite databases, uploaded evidence & backups
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.bak
+uploads/
+backups/
+
+# Node build & dependency directories
+frontend/node_modules/
+frontend/dist/
+
+# Logs, caches & test artifacts
+*.log
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+pw_tmp/
+playwright-report/
+test-results/
+tmp/
+
+# Local Premium QA and private snapshots
+archived-*
+isolated-*/
+premium-local/
+qa-uploads/
+review/

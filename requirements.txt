@@ -1,0 +1,10 @@
+Flask>=3.0,<4
+Flask-Cors>=4.0,<6
+requests>=2.31,<3
+Pillow>=10
+pypdf>=5
+rapidocr-onnxruntime==1.4.4
+faster-whisper>=1.1,<2
+reportlab>=4.0,<5
+python-dotenv>=1.0,<2
+pytest>=8.0,<9
