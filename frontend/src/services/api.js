@@ -25,7 +25,7 @@ export async function apiRequest(path, options = {}) {
   }
 
   let payload = body;
-  if (body && !isFormData && typeof body === 'object' && !(body instanceof FormData)) {
+  if (body && !isFormData && typeof body === 'object' && !(typeof FormData !== 'undefined' && body instanceof FormData)) {
     reqHeaders['Content-Type'] = 'application/json';
     payload = JSON.stringify(body);
   }
@@ -43,7 +43,7 @@ export async function apiRequest(path, options = {}) {
     let errMsg = `Request failed (${res.status})`;
     if (contentType.includes('application/json')) {
       const errData = await res.json().catch(() => ({}));
-      errMsg = errData.error || errData.message || errMsg;
+      errMsg = errData?.error || errData?.message || errMsg;
     }
     const err = new Error(errMsg);
     err.status = res.status;
@@ -60,7 +60,7 @@ export async function apiDownload(path, filename) {
   const res = await fetch(path, { credentials: 'include' });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
-    throw new Error(err.error || 'Download failed');
+    throw new Error(err?.error || err?.message || `Download failed (${res.status})`);
   }
   const blob = await res.blob();
   const url = URL.createObjectURL(blob);
@@ -70,5 +70,5 @@ export async function apiDownload(path, filename) {
   document.body.appendChild(a);
   a.click();
   a.remove();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

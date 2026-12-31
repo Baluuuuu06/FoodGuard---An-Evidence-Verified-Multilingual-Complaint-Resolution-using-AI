@@ -219,6 +219,9 @@ def test_csv_formula_injection_and_legacy_db_migration(tmp_path):
     assert sanitize_csv_cell("-2+3") == "'-2+3"
     assert sanitize_csv_cell("@SUM(1,2)") == "'@SUM(1,2)"
     assert sanitize_csv_cell("\t=1") == "'\t=1"
+    assert sanitize_csv_cell("\nplain text") == "'\nplain text"
+    assert sanitize_csv_cell(" \n=1") == "' \n=1"
+    assert sanitize_csv_cell("normal text") == "normal text"
 
     # Non-destructive migration check on a copy of the original pre-upgrade DB (fallback to live DB)
     root_dir = Path(__file__).resolve().parent.parent.parent
