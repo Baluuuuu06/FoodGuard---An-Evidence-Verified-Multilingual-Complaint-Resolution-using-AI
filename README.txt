@@ -1,51 +1,36 @@
-FOODGUARD - EVIDENCE-VERIFIED MULTILINGUAL COMPLAINT RESOLUTION USING AI
+FOODGUARD AI — LOCAL SETUP CHECKLIST
+===================================
 
-LOCAL LLM
-Qwen2.5 1.5B Instruct through Ollama (CPU/local machine).
-No cloud API key is needed. Prompts and responses are sent to the local
-Ollama service at http://127.0.0.1:11434.
+Start with README.md for the project overview, architecture, screenshots,
+configuration, testing notes and links to the detailed documentation.
 
-REQUIREMENTS
-- Windows 64-bit
-- Python 3.11 (64-bit) with Python Launcher (py)
-- Ollama for Windows
-- Internet for the first-time package and model downloads
-- RAM: 8 GB recommended; more memory improves performance
+PREREQUISITES
+-------------
+- Windows 64-bit, Python 3.11 recommended, Node.js 22.12+ (or 24), npm.
+- Ollama for local AI inference.
+- Internet access for first-time dependency and model downloads.
 
-FIRST-TIME SETUP
-1. Install Python 3.11 (64-bit).
-2. Install Ollama from https://ollama.com/download.
-3. Extract this ZIP into a normal writable folder.
-4. Double-click setup.bat and wait until it says SETUP COMPLETE.
-   This installs Python dependencies, downloads qwen2.5:1.5b, and tests
-   a real model response plus PDF, image OCR and audio extraction.
-5. Double-click start.bat to launch FoodGuard.
-6. Open http://127.0.0.1:5000 in your browser.
+SETUP
+-----
+1. Clone or extract the repository to a writable directory.
+2. Run setup.bat and review its output.
+3. Review the local .env generated from .env.example; keep secrets private.
+4. Run start.bat and open http://127.0.0.1:5000.
+5. For a fresh database, initialize an administrator in the Admin Portal
+   with your own strong credentials. Use synthetic data when testing.
+6. Run stop.bat when finished.
 
-IF THE MODEL DOES NOT RESPOND
-- Open Command Prompt and run: ollama list
-- Confirm qwen2.5:1.5b appears.
-- Run: ollama pull qwen2.5:1.5b
-- Confirm Ollama is running, then double-click start.bat.
-- If setup fails, keep the full error text; do not ignore it.
+TROUBLESHOOTING
+---------------
+- Check Ollama with: ollama list
+- If the configured model is missing: ollama pull qwen2.5:1.5b
+- Confirm the Ollama service is running and restart FoodGuard.
+- Run diagnose_model.bat for details if the model is not ready.
+- Keep complete setup error output; do not ignore dependency or test errors.
 
-ADMIN LOGIN
-ID: sacetcsestudent
-Password: sacetcsestudent
-
-NOTES
-- Model inference is local and can be slow on CPU.
-- This prototype does not establish that food is safe or unsafe.
-- Image processing extracts visible text (OCR); it does not detect spoilage.
-- Human review is required for consequential safety/refund decisions.
-- Database, templates, static assets, sample inputs and uploaded sample
-  evidence from the supplied project are retained in this package.
-
-
-DASHBOARD STATUS / TROUBLESHOOTING
-The dashboard now shows the exact reason the model is not ready:
-- Ollama not running: open the Ollama Windows app or restart it.
-- Model missing: run `ollama pull qwen2.5:1.5b`.
-- Ready: Ollama API and the exact configured model tag are detected.
-Run diagnose_model.bat and share its complete output if it still fails.
-The app does not silently claim the model is ready if the local API is down.
+DEMO AND SAFETY
+---------------
+Use the supplied synthetic fixtures in sample_inputs/ (see its README.txt).
+FoodGuard is an academic triage prototype. OCR and evidence checks do not
+establish food safety or replace human review. Do not use public demonstration
+credentials, real complaint data or production databases in local tests.
