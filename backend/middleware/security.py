@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 from typing import Tuple
 
-from PIL import Image, UnidentifiedImageError
+from PIL import Image
 from werkzeug.utils import secure_filename
 
 from backend.config import Config
@@ -25,7 +25,7 @@ def safe_upload_path(filename: str) -> Path:
 def sanitize_csv_cell(value) -> str:
     text = "" if value is None else str(value)
     stripped = text.lstrip(" \t\r\n")
-    if text.startswith(("=", "+", "-", "@", "\t", "\r")) or stripped.startswith(("=", "+", "-", "@")):
+    if text.startswith(("=", "+", "-", "@", "\t", "\r", "\n")) or stripped.startswith(("=", "+", "-", "@")):
         return "'" + text
     return text
 
@@ -61,11 +61,14 @@ def validate_upload_content(filename: str, data: bytes) -> Tuple[str, str, str]:
             raise ValueError("File content does not match PNG signature.")
         if ext == ".webp" and not (head.startswith(b"RIFF") and b"WEBP" in head[:16]):
             raise ValueError("File content does not match WebP signature.")
+        expected = {".jpg": "JPEG", ".jpeg": "JPEG", ".png": "PNG", ".webp": "WEBP"}[ext]
         try:
             with Image.open(io.BytesIO(data)) as img:
+                if img.format != expected:
+                    raise ValueError("Image format does not match extension.")
                 img.verify()
-        except (UnidentifiedImageError, Exception) as exc:
-            raise ValueError(f"Invalid or corrupted image file: {exc}") from exc
+        except Exception as exc:
+            raise ValueError("Invalid or corrupted image file.") from exc
         mime = "image/jpeg" if ext in {".jpg", ".jpeg"} else ("image/png" if ext == ".png" else "image/webp")
         return clean_name, mime, "image"
 
@@ -77,7 +80,7 @@ def validate_upload_content(filename: str, data: bytes) -> Tuple[str, str, str]:
             reader = PdfReader(io.BytesIO(data))
             _ = len(reader.pages)
         except Exception as exc:
-            raise ValueError(f"Invalid or corrupted PDF file: {exc}") from exc
+            raise ValueError("Invalid or corrupted PDF file.") from exc
         return clean_name, "application/pdf", "pdf"
 
     if ext == ".wav":
